@@ -10,6 +10,13 @@
 
 > **English:** 27 free VST3 plug-ins for voice, streaming and singing: EQ, compressor, gate, de-esser, reverb, pitch correction and more. Windows x64. The UI is in Japanese and English.
 > Install them from [Releases](https://github.com/beautyplanets/madoi-voice/releases). To use them in OBS Studio, also install [MadoiTotemPole](https://github.com/beautyplanets/madoi-totempole).
+> You are welcome to modify and redistribute the software under the license. The author does not take feature requests or provide individual support. If you run into trouble, try asking an AI assistant with this README and the source code.
+
+## ご利用にあたって
+
+- ソースコードを公開しています。改造や再配布は、ライセンスの範囲で自由に行っていただけます。
+- 機能の追加や新しいプラグインの制作は、作者のペースで続けていきます。個別のご要望への対応は行っておりません。あらかじめご了承ください。
+- 個別のサポートは行っておりません。お困りのときは、この README やソースコードを AI アシスタントに読み込ませて相談していただくと、解決の手がかりが得られます。
 
 ## 必要なもの
 
