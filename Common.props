@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 Madoi Mihoshi / MIT License. See LICENSE for details. -->
+<!--
+  全プロジェクト共通のビルド設定(MadoiCommon とプラグイン)。
+  ※ /utf-8 は使わない。自前ソースは BOM 付き UTF-8 で保存してある(VST3 SDK は ASCII のみ)。
+  ※ ランタイムは静的リンク(/MT)。配布先に VC++ 再頒布パッケージが無くても動くように。
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(MSBuildThisFileDirectory)Paths.props" />
+  </ImportGroup>
+
+  <PropertyGroup>
+    <IntDir>$(RepoRoot)build\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <OutDir>$(RepoRoot)build\bin\$(Platform)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalIncludeDirectories>$(VST3SDK_DIR);$(RepoRoot)common\src;$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NOMINMAX;_CRT_SECURE_NO_WARNINGS;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- VST3 SDK は DEVELOPMENT か RELEASE のどちらかが定義されている必要がある -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PreprocessorDefinitions>DEVELOPMENT=1;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PreprocessorDefinitions>RELEASE=1;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- パスの設定ミスを、ビルド開始時に分かりやすいエラーにする -->
+  <Target Name="MadoiCheckPaths" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(VST3SDK_DIR)\pluginterfaces\base\funknown.h')"
+           Text="VST3 SDK が見つかりません: $(VST3SDK_DIR)  (Paths.props の VST3SDK_DIR を確認してください)" />
+  </Target>
+</Project>

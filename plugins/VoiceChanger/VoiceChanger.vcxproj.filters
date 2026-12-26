@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src"><UniqueIdentifier>{292E2067-3E4F-42A9-8BC0-C76993546733}</UniqueIdentifier></Filter>
+    <Filter Include="world"><UniqueIdentifier>{6D722246-A95A-4F2F-BFBE-81FDDB41B02B}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\controller.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\editorview.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\factory.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\presets.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\processor.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\rtpool.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\voiceengine.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="$(RepoRoot)external\world\src\cheaptrick.cpp"><Filter>world</Filter></ClCompile>
+    <ClCompile Include="$(RepoRoot)external\world\src\common.cpp"><Filter>world</Filter></ClCompile>
+    <ClCompile Include="$(RepoRoot)external\world\src\d4c.cpp"><Filter>world</Filter></ClCompile>
+    <ClCompile Include="$(RepoRoot)external\world\src\fft.cpp"><Filter>world</Filter></ClCompile>
+    <ClCompile Include="$(RepoRoot)external\world\src\matlabfunctions.cpp"><Filter>world</Filter></ClCompile>
+    <ClCompile Include="$(RepoRoot)external\world\src\synthesisrealtime.cpp"><Filter>world</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\controller.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\editorview.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\plugids.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\presets.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\processor.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\version.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\rtpool.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\voiceengine.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\cheaptrick.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\common.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\constantnumbers.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\d4c.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\fft.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\macrodefinitions.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\matlabfunctions.h"><Filter>world</Filter></ClInclude>
+    <ClInclude Include="$(RepoRoot)external\world\src\world\synthesisrealtime.h"><Filter>world</Filter></ClInclude>
+  </ItemGroup>
+</Project>

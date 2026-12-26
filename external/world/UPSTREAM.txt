@@ -1,0 +1,12 @@
+﻿WORLD - a high-quality speech analysis, manipulation and synthesis system
+  取得元:   https://github.com/mmorise/World
+  コミット: c794856b537758a3d300757db2e5e31685a822c2
+  ライセンス: 修正 BSD(LICENSE.txt)。アルゴリズムに特許はない(作者の説明による)
+
+同梱しているのは MadoiVoiceChanger が使う部分だけ(改行は CRLF にした):
+  src\cheaptrick.cpp  src\common.cpp  src\d4c.cpp  src\fft.cpp  src\matlabfunctions.cpp  src\synthesisrealtime.cpp
+  src\world\*.h(上のソースが使うヘッダ)
+
+変更した所(ソースに (MadoiVoice) と書いてある。ほかは無変更):
+  src\synthesisrealtime.cpp、src\world\synthesisrealtime.h
+    1ms 以内に続く脈では、スペクトルの計算を使い回す(変換後の声が高いほど処理が重くなり、間に合わなくなるのを防ぐ)

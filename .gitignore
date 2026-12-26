@@ -1,0 +1,9 @@
+/build/
+/dist/
+/Paths.user.props
+.vs/
+*.user
+# 公開しないもの(声の録音・測定データ、個人の PC 用スクリプト)
+/research/
+/tools/find-plugins.ps1
+/tools/new-trainer-project.*

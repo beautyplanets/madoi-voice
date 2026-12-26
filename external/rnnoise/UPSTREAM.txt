@@ -1,0 +1,11 @@
+RNNoise (https://github.com/xiph/rnnoise)
+  tag v0.1.1, commit 6cbfd53eb348a8d394e0757b4025c6ded34eb2b6
+  License: BSD (COPYING)
+
+Files kept: include/rnnoise.h, src/*.c / *.h (except rnn_reader.c, rnn_train.py, compile.sh)
+  The model weights are built in (src/rnn_data.c). Used by MadoiDenoise.
+
+Changes for MSVC (marked "MadoiVoice"):
+  src/pitch.c     variable length arrays -> fixed-size arrays (with asserts)
+  src/celt_lpc.c  variable length array -> fixed-size array (with assert)
+  src/denoise.c   define M_PI when missing

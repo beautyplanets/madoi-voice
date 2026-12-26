@@ -1,0 +1,140 @@
+# Copyright (c) 2026 Madoi Mihoshi
+# MIT License. See LICENSE for details.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'リリースのバージョン(例 0.1.0)。空欄ならビルドだけ'
+        required: false
+        default: ''
+      stress_minutes:
+        description: '自動テストで 1 点あたりに通す音の長さ(分)。60 で 1 時間分'
+        required: false
+        default: '3'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-msbuild@v3
+
+      - name: Build and make installer
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          $v = if ($env:GITHUB_REF -like 'refs/tags/v*') { $env:GITHUB_REF_NAME.TrimStart('v') } else { $env:INPUT_VERSION }
+          .\tools\make-installer.ps1 -Version $v
+
+      # 設定を変え、画面を開け閉めしながら、長時間分の音を通す(待たずに処理するので、実際の時間より短く終わる)
+      - name: Stress test
+        shell: pwsh
+        env:
+          STRESS_MINUTES: ${{ inputs.stress_minutes || '3' }}
+        run: |
+          $minutes = [double]$env:STRESS_MINUTES
+          $exe = "$PWD\build\bin\x64\Release\MadoiRender.exe"
+          $plugins = @(Get-ChildItem build\installer-dist\Release -Directory -Filter *.vst3)
+          if (-not $plugins.Count) { throw 'no plug-ins' }
+          # 負荷の測定がぶれないように、いちばん重いものは単独で動かす
+          $heavy, $rest = $plugins.Where({ $_.BaseName -eq 'MadoiVoiceChanger' }, 'Split')
+          $run = {
+            $out = & $using:exe stress $_.FullName --minutes $using:minutes --editor 2>&1 | Out-String
+            [pscustomobject]@{ Name = $_.BaseName; Code = $LASTEXITCODE; Out = $out.Trim() }
+          }
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $results = @($rest | ForEach-Object -Parallel $run -ThrottleLimit 2) + @($heavy | ForEach-Object -Parallel $run -ThrottleLimit 1)
+          $results | Sort-Object Name | ForEach-Object { "$($_.Name) [$($_.Code)]`n$($_.Out)" }
+          $ng = @($results | Where-Object Code -ne 0)
+          if ($ng.Count -or $results.Count -ne $plugins.Count) { throw "failed: $($ng.Name -join ', ')" }
+
+      # できたインストーラーを実際に入れて、中身・読み込み・アンインストールを確かめる
+      - name: Test installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Invoke-Setup($exe) {
+            $p = Start-Process $exe '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "$exe exited with $($p.ExitCode)" }
+          }
+          $setup = (Get-Item build\installer\*.exe).FullName
+          Get-FileHash $setup -Algorithm SHA256 | Format-List
+          # 旧名のプラグインがある状態から始める(新しい版を入れると消えること)
+          $dir = "$env:CommonProgramFiles\VST3\MadoiVoice"
+          $old = 'SplineEQ', 'MadoiAutoKey', 'MadoiDeRoom' | ForEach-Object { "$dir\$_.vst3" }
+          $old | ForEach-Object { New-Item -ItemType Directory -Force "$_\Contents" | Out-Null; 'x' | Set-Content "$_\Contents\x.txt" }
+          Invoke-Setup $setup
+          $left = @($old | Where-Object { Test-Path $_ })
+          if ($left.Count) { throw "old plug-ins left behind: $left" }
+
+          # ビルドの出力と同じファイルが入っていること
+          $src = "$PWD\build\installer-dist\Release"
+          $files = @(Get-ChildItem $src -Recurse -File -Include *.vst3)
+          if (-not $files.Count) { throw 'no build output' }
+          foreach ($f in $files) {
+            $to = Join-Path $dir $f.FullName.Substring($src.Length + 1)
+            if ((Get-FileHash $f.FullName).Hash -ne (Get-FileHash $to).Hash) { throw "differs: $to" }
+          }
+          "$($files.Count) files installed"
+
+          # DLL として読み込めること
+          Add-Type -Namespace W -Name K -MemberDefinition @'
+          [DllImport("kernel32", CharSet=CharSet.Unicode, SetLastError=true)] public static extern IntPtr LoadLibrary(string p);
+          [DllImport("kernel32", CharSet=CharSet.Unicode, SetLastError=true)] public static extern bool SetDllDirectory(string p);
+          [DllImport("kernel32", CharSet=CharSet.Ansi, SetLastError=true)] public static extern IntPtr GetProcAddress(IntPtr h, string n);
+          '@
+          foreach ($f in $files | Where-Object Extension -in '.dll', '.vst3') {
+            $h = [W.K]::LoadLibrary($f.FullName)
+            if ($h -eq [IntPtr]::Zero) { throw "cannot load $($f.Name): $([Runtime.InteropServices.Marshal]::GetLastWin32Error())" }
+            if ([W.K]::GetProcAddress($h, 'GetPluginFactory') -eq [IntPtr]::Zero) { throw "GetPluginFactory not found: $($f.Name)" }
+            "loaded $($f.Name)"
+          }
+
+          # アンインストールで残らないこと(アンインストーラーは自分の写しを起動して先に終わるので、少し待つ)
+          Invoke-Setup (Get-Item "$dir\uninstall\unins*.exe").FullName
+          for ($i = 0; $i -lt 30 -and (Test-Path $dir); $i++) { Start-Sleep 1 }
+          if (Test-Path $dir) { throw "left behind: $((Get-ChildItem $dir -Recurse).FullName)" }
+          'uninstalled'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer
+          path: build/installer/*.exe
+          if-no-files-found: error
+
+  # 手動実行でバージョンを入れたときと、タグ(v0.1.0 など)を push したときだけ、下書きのリリースを作る。
+  # 説明文は .github/release-notes.md(版を上げるときに書き換える)。公開は GitHub の画面で行う(手動実行の場合、タグは公開したときに付く)
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.version != ''
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: installer
+          path: out
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', inputs.version) }}
+        run: |
+          cd out && sha256sum *.exe > SHA256SUMS.txt
+          # 下書きを公開するとタグが付き、もう一度ここへ来る。公開済みのファイルは差し替えない
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $TAG already exists"
+            exit 0
+          fi
+          gh release create "$TAG" *.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "$TAG" --notes-file ../.github/release-notes.md

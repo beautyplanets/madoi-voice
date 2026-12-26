@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src"><UniqueIdentifier>{7A1C2B3D-4E5F-4061-8273-94A5B6C7D8E9}</UniqueIdentifier></Filter>
+    <Filter Include="vst3sdk"><UniqueIdentifier>{8B2D3C4E-5F60-4172-9384-A5B6C7D8E9FA}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\audioengine.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\hostobjects.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\main.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\pluginhost.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\pluginterfaces\base\funknown.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\pluginterfaces\base\coreiids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstinitiids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\common\commoniids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\audioengine.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\hostlang.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\hostobjects.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\pluginhost.h"><Filter>src</Filter></ClInclude>
+  </ItemGroup>
+</Project>

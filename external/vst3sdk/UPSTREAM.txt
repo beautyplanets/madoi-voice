@@ -1,0 +1,5 @@
+VST 3 SDK (kVstVersionString = "VST 3.8.1", MIT License)
+https://github.com/steinbergmedia/vst3_pluginterfaces  4f547e8
+https://github.com/steinbergmedia/vst3_base            fcf9da0
+https://github.com/steinbergmedia/vst3_public_sdk      586dc5e
+Only the files needed to build MadoiBendEQ are included (unused SDK files removed).

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src"><UniqueIdentifier>{CDD00705-31AC-483B-A4F7-FEFDC7034C44}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\controller.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\dsp.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\editorview.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\factory.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\presets.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\processor.cpp"><Filter>src</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\controller.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\dsp.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\editorview.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\plugids.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\presets.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\processor.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\version.h"><Filter>src</Filter></ClInclude>
+  </ItemGroup>
+</Project>

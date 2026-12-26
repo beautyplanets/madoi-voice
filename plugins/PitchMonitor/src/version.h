@@ -1,0 +1,18 @@
+﻿// Copyright (c) 2026 Madoi Mihoshi
+// MIT License。詳細は LICENSE 参照
+#pragma once
+
+#define PITCHMONITOR_NAME          "MadoiPitchMonitor"
+#define PITCHMONITOR_VENDOR        "Madoi Mihoshi"
+#define PITCHMONITOR_URL           ""
+#define PITCHMONITOR_EMAIL         ""
+
+#define PITCHMONITOR_VERSION_MAJOR 0
+#define PITCHMONITOR_VERSION_MINOR 1
+#define PITCHMONITOR_VERSION_PATCH 0
+
+#define PITCHMONITOR_STR2(x) #x
+#define PITCHMONITOR_STR(x)  PITCHMONITOR_STR2(x)
+#define PITCHMONITOR_VERSION_STR                                                         \
+	PITCHMONITOR_STR(PITCHMONITOR_VERSION_MAJOR) "." PITCHMONITOR_STR(PITCHMONITOR_VERSION_MINOR) \
+	"." PITCHMONITOR_STR(PITCHMONITOR_VERSION_PATCH)

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 Madoi Mihoshi / MIT License. See LICENSE for details. -->
+<!--
+  場所の設定。自分の環境に合わせて変える場合は、このファイルを書き換えるか、
+  同じフォルダに Paths.user.props を作って同名のプロパティを上書きしてください(そちらが優先されます)。
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+
+    <!-- VST3 SDK(この下に pluginterfaces / base / public.sdk がある)。プロジェクトに同梱済み -->
+    <VST3SDK_DIR>$(RepoRoot)external\vst3sdk</VST3SDK_DIR>
+
+    <!-- ビルド後に .vst3 バンドルを作る場所(この下に Release\<プラグイン名>.vst3 / Debug\<プラグイン名>.vst3 ができる) -->
+    <DIST_DIR>$(RepoRoot)dist</DIST_DIR>
+
+    <!-- Debug 構成で F5 を押したときに起動するホスト(OBS や DAW) -->
+    <DEBUG_HOST_EXE>$(ProgramW6432)\obs-studio\bin\64bit\obs64.exe</DEBUG_HOST_EXE>
+
+    <!-- 同梱のテスト用ホスト。上のホストが無い PC では、こちらを起動する -->
+    <MADOI_HOST_EXE>$(RepoRoot)build\bin\$(Platform)\$(Configuration)\MadoiHost.exe</MADOI_HOST_EXE>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)Paths.user.props" Condition="Exists('$(MSBuildThisFileDirectory)Paths.user.props')" />
+
+  <PropertyGroup>
+    <DEBUG_HOST_EXE Condition="!Exists('$(DEBUG_HOST_EXE)')">$(MADOI_HOST_EXE)</DEBUG_HOST_EXE>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <BuildMacro Include="RepoRoot"><Value>$(RepoRoot)</Value></BuildMacro>
+    <BuildMacro Include="VST3SDK_DIR"><Value>$(VST3SDK_DIR)</Value></BuildMacro>
+    <BuildMacro Include="DIST_DIR"><Value>$(DIST_DIR)</Value></BuildMacro>
+    <BuildMacro Include="DEBUG_HOST_EXE"><Value>$(DEBUG_HOST_EXE)</Value></BuildMacro>
+  </ItemGroup>
+</Project>

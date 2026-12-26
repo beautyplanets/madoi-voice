@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src"><UniqueIdentifier>{BC509D6A-9D12-4E73-A19B-EF509D4DEDA9}</UniqueIdentifier></Filter>
+    <Filter Include="vst3sdk"><UniqueIdentifier>{FF8D9FCC-23A2-435B-A0DA-FD6EA53FD01B}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\analyzer.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\controllerbase.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\convolver.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\d2dview.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\fft.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\processorbase.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\spectrumplot.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\util.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\mappedparam.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\widgets.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\lang.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\pluginterfaces\base\coreiids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\pluginterfaces\base\funknown.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\pluginterfaces\base\ustring.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\pluginterfaces\base\conststringtable.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\baseiids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\fbuffer.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\fdebug.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\fobject.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\fstreamer.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\fstring.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\source\updatehandler.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\base\thread\source\flock.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\main\dllmain.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\main\moduleinit.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\main\pluginfactory.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\common\pluginview.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\common\commoniids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstaudioeffect.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstbus.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstcomponent.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstcomponentbase.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vsteditcontroller.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstinitiids.cpp"><Filter>vst3sdk</Filter></ClCompile>
+    <ClCompile Include="$(VST3SDK_DIR)\public.sdk\source\vst\vstparameters.cpp"><Filter>vst3sdk</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\analyzer.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\controllerbase.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\convolver.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\d2dview.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\fft.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\processorbase.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\samplering.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\sharedstate.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\spectrumplot.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\theme.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\util.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\mappedparam.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\paramspec.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\widgets.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\lang.h"><Filter>src</Filter></ClInclude>
+  </ItemGroup>
+</Project>

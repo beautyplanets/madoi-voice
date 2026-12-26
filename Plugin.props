@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 Madoi Mihoshi / MIT License. See LICENSE for details. -->
+<!--
+  プラグイン(.vst3)のプロジェクト用の設定。Common.props の後に読み込む。
+  - リンク結果は .dll のままにして、ビルド後に VST3 のバンドル形式を作る:
+      $(DIST_DIR)\$(Configuration)\<プラグイン名>.vst3\Contents\x86_64-win\<プラグイン名>.vst3
+    (.vst3 という名前はバンドルの中にしか置かない。スキャンで重複して見えないように)
+  - Debug 構成の F5 で Paths.props の DEBUG_HOST_EXE を起動する(無ければ MadoiHost.exe にこのプラグインを渡して起動)
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetExt>.dll</TargetExt>
+    <LocalDebuggerCommand>$(DEBUG_HOST_EXE)</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory Condition="'$(DEBUG_HOST_EXE)'!=''">$([System.IO.Path]::GetDirectoryName('$(DEBUG_HOST_EXE)'))</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <!-- MadoiHost で起動するときは、このプラグインを引数で渡す -->
+    <LocalDebuggerCommandArguments Condition="'$(DEBUG_HOST_EXE)'=='$(MADOI_HOST_EXE)'">"$(DIST_DIR)\$(Configuration)\$(TargetName).vst3"</LocalDebuggerCommandArguments>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;comctl32.lib;comdlg32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- ホストが DLL を掴んでいるとコピーに失敗するので、警告にとどめる(ホストを閉じてからリビルド) -->
+  <Target Name="MadoiMakeBundle" AfterTargets="Build">
+    <PropertyGroup>
+      <MadoiBundleDir>$(DIST_DIR)\$(Configuration)\$(TargetName).vst3</MadoiBundleDir>
+    </PropertyGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MadoiBundleDir)\Contents\x86_64-win\$(TargetName).vst3" ContinueOnError="WarnAndContinue" />
+    <Message Importance="high" Text="$(TargetName): $(MadoiBundleDir)" />
+  </Target>
+</Project>
