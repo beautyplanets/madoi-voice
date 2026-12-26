@@ -18,7 +18,7 @@ AppVersion={#AppVersion}
 AppPublisher=Madoi Mihoshi
 AppCopyright=Copyright (c) 2026 Madoi Mihoshi
 AppPublisherURL={#AppUrl}
-AppSupportURL={#AppUrl}/issues
+AppSupportURL={#AppUrl}
 VersionInfoVersion={#AppVersion}
 ; VST3 の標準フォルダ。どのホストもここをサブフォルダまで探す
 DefaultDirName={commoncf64}\VST3\MadoiVoice
