@@ -25,6 +25,8 @@
 
 ## はじめかた
 
+> **はじめての人へ**: 入門書『初めての声作り』で、入れ方から声のおすすめ設定まで、画面の写真を見ながら進められます。[文章で読む](docs/guide/README.md) / [漫画で読む](docs/manga/README.md)
+
 1. [Releases](https://github.com/beautyplanets/madoi-voice/releases) から `MadoiVoice-(バージョン)-setup.exe` をダウンロードします
 2. OBS や DAW を閉じて、実行します。迷ったら「すべて」のままで大丈夫です
 3. OBS や DAW でプラグインをスキャンします
@@ -132,6 +134,8 @@ VST3 には「ホストの表示言語」を受け取る仕組みが無いので
 ## ライセンス
 
 MadoiVoice は [MIT License](LICENSE)(Copyright (c) 2026 Madoi Mihoshi)。含まれるソフトウェアのライセンス文は [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) にまとめてある。
+
+入門書と漫画版『初めての声作り』(`docs/guide`、`docs/manga`)の文章・画像・キャラクターは、MIT License の対象外(© 2026 美星まどい / Madoi Mihoshi)。リンクでの紹介は自由。
 
 - VST3 SDK: MIT License(`external\vst3sdk\LICENSE.txt`)
 - WORLD: 修正 BSD ライセンス(`external\world\LICENSE.txt`)
